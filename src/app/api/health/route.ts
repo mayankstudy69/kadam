@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getStore } from "@/lib/db";
+import { formatErrorMessage } from "@/lib/route-helpers";
 
 export async function GET() {
   const config = {
@@ -28,7 +29,7 @@ export async function GET() {
       {
         ok: false,
         dbConnected: false,
-        error: err instanceof Error ? err.message : "Database connection failed",
+        error: formatErrorMessage(err, "Database connection failed"),
         config,
       },
       { status: 500 }

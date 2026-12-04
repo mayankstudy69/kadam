@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createSessionCookieValue, SESSION_COOKIE_NAME } from "@/lib/auth";
 import { getStore } from "@/lib/db";
-import { requireSession, resolveDateParam } from "@/lib/route-helpers";
+import { formatErrorMessage, requireSession, resolveDateParam } from "@/lib/route-helpers";
 import { computeStreak } from "@/lib/fitness-logic";
 import { getMealsForDay } from "@/lib/catalog";
 import type { EnergyMood } from "@/lib/types";
@@ -61,7 +61,7 @@ export async function GET(req: Request) {
     return res;
   } catch (err) {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Failed to load dashboard" },
+      { error: formatErrorMessage(err, "Failed to load dashboard") },
       { status: 500 }
     );
   }

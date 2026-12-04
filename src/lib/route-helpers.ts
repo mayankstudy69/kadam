@@ -17,3 +17,15 @@ export async function resolveDateParam(dateInput?: string | null): Promise<strin
   const profile = await getStore().getProfile();
   return getTodayDateKey(profile.timezone || "Asia/Kolkata");
 }
+
+export function formatErrorMessage(err: unknown, fallback: string): string {
+  if (err instanceof Error) return err.message;
+  if (err && typeof err === "object") {
+    const e = err as { message?: unknown; code?: unknown; hint?: unknown; details?: unknown };
+    const parts = [e.message, e.code, e.details, e.hint]
+      .filter((v) => typeof v === "string" && v.trim().length > 0)
+      .map((v) => String(v).trim());
+    if (parts.length > 0) return parts.join(" | ");
+  }
+  return fallback;
+}
