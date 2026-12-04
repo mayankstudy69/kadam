@@ -139,3 +139,8 @@ alter table public.meal_logs enable row level security;
 alter table public.measurement_logs enable row level security;
 alter table public.push_subscriptions enable row level security;
 alter table public.chat_messages enable row level security;
+
+-- Ensure server-side service_role has explicit privileges across tables and RPCs
+grant usage on schema public to service_role;
+grant all privileges on all tables in schema public to service_role;
+grant execute on all functions in schema public to service_role;
